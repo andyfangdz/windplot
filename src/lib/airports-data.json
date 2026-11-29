@@ -1,6 +1,6 @@
 {
-  "generated": "2026-11-22T14:12:34.316Z",
-  "count": 4457,
+  "generated": "2026-11-29T15:13:26.837Z",
+  "count": 4467,
   "airports": [
     {
       "icao": "CYCD",
@@ -3131,7 +3131,7 @@
           "trueHdg": 116,
           "length": 3417,
           "width": 60,
-          "surface": "ASPH",
+          "surface": "CONC",
           "lowLda": 3417,
           "highLda": 3417
         }
@@ -4982,6 +4982,28 @@
           "surface": "ASPH",
           "lowLda": 3000,
           "highLda": 3000
+        }
+      ]
+    },
+    {
+      "icao": "K14OI",
+      "faaId": "14OI",
+      "name": "PLEASANT HOME GLIDING CLUB",
+      "city": "PLEASANT HOME",
+      "state": "OH",
+      "lat": 40.91922277,
+      "lon": -82.11404166,
+      "runways": [
+        {
+          "id": "07/25",
+          "low": "07",
+          "high": "25",
+          "trueHdg": 61,
+          "length": 2500,
+          "width": 80,
+          "surface": "TURF",
+          "lowLda": 2500,
+          "highLda": 2500
         }
       ]
     },
@@ -8352,6 +8374,28 @@
       ]
     },
     {
+      "icao": "K1WA3",
+      "faaId": "1WA3",
+      "name": "COLUMBIA CREST WINERY",
+      "city": "PATERSON",
+      "state": "WA",
+      "lat": 45.955624,
+      "lon": -119.6219945,
+      "runways": [
+        {
+          "id": "04/22",
+          "low": "04",
+          "high": "22",
+          "trueHdg": 58,
+          "length": 3548,
+          "width": 30,
+          "surface": "ASPH",
+          "lowLda": 3548,
+          "highLda": 3548
+        }
+      ]
+    },
+    {
       "icao": "K1WF",
       "faaId": "1WF",
       "name": "WACO FLD",
@@ -10048,7 +10092,7 @@
     {
       "icao": "K2C6",
       "faaId": "2C6",
-      "name": "TRI-COUNTY",
+      "name": "SHIPLEY TRI-COUNTY",
       "city": "YATES CITY",
       "state": "IL",
       "lat": 40.774,
@@ -11866,8 +11910,8 @@
       "name": "ST MARY'S COUNTY RGNL",
       "city": "LEONARDTOWN",
       "state": "MD",
-      "lat": 38.31570861,
-      "lon": -76.55215888,
+      "lat": 38.31570833,
+      "lon": -76.55215777,
       "runways": [
         {
           "id": "11/29",
@@ -12961,6 +13005,28 @@
       ]
     },
     {
+      "icao": "K39MN",
+      "faaId": "39MN",
+      "name": "GADES FARM",
+      "city": "MONTEVIDEO",
+      "state": "MN",
+      "lat": 45.00721572,
+      "lon": -95.64140602,
+      "runways": [
+        {
+          "id": "09/27",
+          "low": "09",
+          "high": "27",
+          "trueHdg": 90,
+          "length": 1914,
+          "width": 75,
+          "surface": "TURF",
+          "lowLda": 1914,
+          "highLda": 1914
+        }
+      ]
+    },
+    {
       "icao": "K39N",
       "faaId": "39N",
       "name": "PRINCETON",
@@ -13896,6 +13962,28 @@
       ]
     },
     {
+      "icao": "K3IA4",
+      "faaId": "3IA4",
+      "name": "CY LANDING",
+      "city": "DEWITT",
+      "state": "IA",
+      "lat": 41.90663333,
+      "lon": -90.51451388,
+      "runways": [
+        {
+          "id": "01/19",
+          "low": "01",
+          "high": "19",
+          "trueHdg": 4,
+          "length": 1071,
+          "width": 70,
+          "surface": "TURF",
+          "lowLda": 1071,
+          "highLda": 1071
+        }
+      ]
+    },
+    {
       "icao": "K3IS3",
       "faaId": "3IS3",
       "name": "NOLAND FARMS",
@@ -14266,6 +14354,39 @@
           "surface": "ASPH",
           "lowLda": 3829,
           "highLda": 3829
+        }
+      ]
+    },
+    {
+      "icao": "K3MI7",
+      "faaId": "3MI7",
+      "name": "WILLIE RUN",
+      "city": "ORTONVILLE",
+      "state": "MI",
+      "lat": 42.82931786,
+      "lon": -83.36875,
+      "runways": [
+        {
+          "id": "01/19",
+          "low": "01",
+          "high": "19",
+          "trueHdg": 0,
+          "length": 2045,
+          "width": 100,
+          "surface": "TURF",
+          "lowLda": 2045,
+          "highLda": 2045
+        },
+        {
+          "id": "10/28",
+          "low": "10",
+          "high": "28",
+          "trueHdg": 90,
+          "length": 2310,
+          "width": 80,
+          "surface": "TURF",
+          "lowLda": 2310,
+          "highLda": 2310
         }
       ]
     },
@@ -19946,6 +20067,28 @@
       ]
     },
     {
+      "icao": "K56OH",
+      "faaId": "56OH",
+      "name": "FLYING D & D",
+      "city": "EAST PALESTINE",
+      "state": "OH",
+      "lat": 40.8815,
+      "lon": -80.57929166,
+      "runways": [
+        {
+          "id": "05/23",
+          "low": "05",
+          "high": "23",
+          "trueHdg": 44,
+          "length": 1096,
+          "width": 60,
+          "surface": "TURF",
+          "lowLda": 1096,
+          "highLda": 1096
+        }
+      ]
+    },
+    {
       "icao": "K57AZ",
       "faaId": "57AZ",
       "name": "LA CHOLLA AIRPARK",
@@ -20140,6 +20283,28 @@
           "surface": "TURF",
           "lowLda": 3090,
           "highLda": 3090
+        }
+      ]
+    },
+    {
+      "icao": "K58KY",
+      "faaId": "58KY",
+      "name": "WILLOW ISLAND AIRPARK",
+      "city": "FINCHVILLE",
+      "state": "KY",
+      "lat": 38.11875383,
+      "lon": -85.33059305,
+      "runways": [
+        {
+          "id": "09/27",
+          "low": "09",
+          "high": "27",
+          "trueHdg": 87,
+          "length": 1350,
+          "width": 60,
+          "surface": "TURF",
+          "lowLda": 1350,
+          "highLda": 1350
         }
       ]
     },
@@ -21425,9 +21590,20 @@
       "name": "MCKNIGHT",
       "city": "JOHNSTOWN",
       "state": "OH",
-      "lat": 40.19374305,
-      "lon": -82.65697777,
+      "lat": 40.19049555,
+      "lon": -82.65839019,
       "runways": [
+        {
+          "id": "01/19",
+          "low": "01",
+          "high": "19",
+          "trueHdg": 4,
+          "length": 2472,
+          "width": 60,
+          "surface": "TURF",
+          "lowLda": 2472,
+          "highLda": 2472
+        },
         {
           "id": "09/27",
           "low": "09",
@@ -25288,28 +25464,6 @@
           "surface": "ASPH",
           "lowLda": 2261,
           "highLda": 2261
-        }
-      ]
-    },
-    {
-      "icao": "K73TA",
-      "faaId": "73TA",
-      "name": "REYNOLDS RANCH",
-      "city": "BAYVIEW",
-      "state": "TX",
-      "lat": 26.158425,
-      "lon": -97.38868888,
-      "runways": [
-        {
-          "id": "02/20",
-          "low": "02",
-          "high": "20",
-          "trueHdg": 22,
-          "length": 2000,
-          "width": 50,
-          "surface": "TURF",
-          "lowLda": 2000,
-          "highLda": 2000
         }
       ]
     },
@@ -34240,8 +34394,8 @@
       "name": "CENTENNIAL",
       "city": "DENVER",
       "state": "CO",
-      "lat": 39.57011861,
-      "lon": -104.84929305,
+      "lat": 39.57011855,
+      "lon": -104.84929341,
       "runways": [
         {
           "id": "10/28",
@@ -34614,19 +34768,19 @@
       "name": "ALLENDALE COUNTY",
       "city": "ALLENDALE",
       "state": "SC",
-      "lat": 32.99511166,
-      "lon": -81.27023666,
+      "lat": 32.9951125,
+      "lon": -81.27023694,
       "runways": [
         {
           "id": "17/35",
           "low": "17",
           "high": "35",
           "trueHdg": 162,
-          "length": 4990,
+          "length": 5002,
           "width": 75,
           "surface": "ASPH",
-          "lowLda": 4990,
-          "highLda": 4990
+          "lowLda": 5002,
+          "highLda": 5002
         }
       ]
     },
@@ -35868,8 +36022,8 @@
       "name": "ALGONA MUNI",
       "city": "ALGONA",
       "state": "IA",
-      "lat": 43.07779777,
-      "lon": -94.27177388,
+      "lat": 43.07780555,
+      "lon": -94.27177777,
       "runways": [
         {
           "id": "13/31",
@@ -38056,7 +38210,7 @@
           "trueHdg": 138,
           "length": 8794,
           "width": 150,
-          "surface": "ASPH-CONC",
+          "surface": "CONC",
           "lowLda": 8794,
           "highLda": 8794
         }
@@ -48197,8 +48351,8 @@
           "high": "36R",
           "trueHdg": 180,
           "length": 13401,
-          "width": 200,
-          "surface": "CONC",
+          "width": 150,
+          "surface": "ASPH",
           "lowLda": 13401,
           "highLda": 13401
         },
@@ -53281,8 +53435,8 @@
       "name": "WHEATON MUNI",
       "city": "WHEATON",
       "state": "MN",
-      "lat": 45.78050608,
-      "lon": -96.54379797,
+      "lat": 45.78050638,
+      "lon": -96.54379805,
       "runways": [
         {
           "id": "06/24",
@@ -53300,11 +53454,11 @@
           "low": "16",
           "high": "34",
           "trueHdg": 164,
-          "length": 3298,
+          "length": 3297,
           "width": 75,
           "surface": "ASPH",
-          "lowLda": 3298,
-          "highLda": 3298
+          "lowLda": 3297,
+          "highLda": 3297
         }
       ]
     },
@@ -53872,7 +54026,7 @@
     {
       "icao": "KEZI",
       "faaId": "EZI",
-      "name": "KEWANEE MUNI",
+      "name": "KEWANEE MUNI/MARLEE F ANDERSON FLD",
       "city": "KEWANEE",
       "state": "IL",
       "lat": 41.20519444,
@@ -59100,8 +59254,8 @@
       "name": "GEORGETOWN COUNTY",
       "city": "GEORGETOWN",
       "state": "SC",
-      "lat": 33.31141666,
-      "lon": -79.32030555,
+      "lat": 33.31140194,
+      "lon": -79.32031583,
       "runways": [
         {
           "id": "05/23",
@@ -59120,7 +59274,7 @@
           "high": "29",
           "trueHdg": 101,
           "length": 4539,
-          "width": 150,
+          "width": 75,
           "surface": "ASPH",
           "lowLda": 4539,
           "highLda": 4539
@@ -59594,7 +59748,7 @@
           "trueHdg": 180,
           "length": 7019,
           "width": 150,
-          "surface": "ASPH-CONC",
+          "surface": "ASPH",
           "lowLda": 7019,
           "highLda": 7019
         }
@@ -61211,7 +61365,7 @@
           "trueHdg": 182,
           "length": 4008,
           "width": 100,
-          "surface": "ASPH-CONC",
+          "surface": "ASPH",
           "lowLda": 4008,
           "highLda": 4008
         }
@@ -64137,7 +64291,7 @@
           "trueHdg": 181,
           "length": 12600,
           "width": 150,
-          "surface": "ASPH-CONC",
+          "surface": "ASPH",
           "lowLda": 12600,
           "highLda": 12600
         }
@@ -64162,6 +64316,39 @@
           "surface": "ASPH",
           "lowLda": 5000,
           "highLda": 5000
+        }
+      ]
+    },
+    {
+      "icao": "KHTH",
+      "faaId": "HTH",
+      "name": "HAWTHORNE INDUSTRIAL",
+      "city": "HAWTHORNE",
+      "state": "NV",
+      "lat": 38.54507694,
+      "lon": -118.63240305,
+      "runways": [
+        {
+          "id": "10/28",
+          "low": "10",
+          "high": "28",
+          "trueHdg": 116,
+          "length": 6000,
+          "width": 100,
+          "surface": "ASPH",
+          "lowLda": 6000,
+          "highLda": 6000
+        },
+        {
+          "id": "15/33",
+          "low": "15",
+          "high": "33",
+          "trueHdg": 167,
+          "length": 3250,
+          "width": 130,
+          "surface": "DIRT",
+          "lowLda": 3250,
+          "highLda": 3250
         }
       ]
     },
@@ -66703,6 +66890,28 @@
           "surface": "TURF",
           "lowLda": 2000,
           "highLda": 2000
+        }
+      ]
+    },
+    {
+      "icao": "KIL97",
+      "faaId": "IL97",
+      "name": "HARFORD",
+      "city": "MAZON",
+      "state": "IL",
+      "lat": 41.27367411,
+      "lon": -88.44335905,
+      "runways": [
+        {
+          "id": "09/27",
+          "low": "09",
+          "high": "27",
+          "trueHdg": 88,
+          "length": 1935,
+          "width": 100,
+          "surface": "TURF",
+          "lowLda": 1935,
+          "highLda": 1935
         }
       ]
     },
@@ -77850,6 +78059,28 @@
       ]
     },
     {
+      "icao": "KMI21",
+      "faaId": "MI21",
+      "name": "CARMER ACRES",
+      "city": "GENESEE TOWNSHIP",
+      "state": "MI",
+      "lat": 43.123581,
+      "lon": -83.62039652,
+      "runways": [
+        {
+          "id": "18/36",
+          "low": "18",
+          "high": "36",
+          "trueHdg": 181,
+          "length": 1900,
+          "width": 75,
+          "surface": "TURF",
+          "lowLda": 1900,
+          "highLda": 1900
+        }
+      ]
+    },
+    {
       "icao": "KMI31",
       "faaId": "MI31",
       "name": "NARTRON FLD",
@@ -79408,6 +79639,28 @@
           "surface": "TURF",
           "lowLda": 1900,
           "highLda": 1900
+        }
+      ]
+    },
+    {
+      "icao": "KMN46",
+      "faaId": "MN46",
+      "name": "MICHELS FARMS",
+      "city": "NORTH MANKATO",
+      "state": "MN",
+      "lat": 44.21679686,
+      "lon": -94.13925313,
+      "runways": [
+        {
+          "id": "09/27",
+          "low": "09",
+          "high": "27",
+          "trueHdg": 90,
+          "length": 2992,
+          "width": 75,
+          "surface": "TURF",
+          "lowLda": 2992,
+          "highLda": 2992
         }
       ]
     },
@@ -99954,8 +100207,8 @@
       "name": "MCNARY FLD",
       "city": "SALEM",
       "state": "OR",
-      "lat": 44.90952777,
-      "lon": -123.0025,
+      "lat": 44.90953833,
+      "lon": -123.00249527,
       "runways": [
         {
           "id": "13/31",
@@ -105959,7 +106212,7 @@
           "trueHdg": 135,
           "length": 8000,
           "width": 200,
-          "surface": "ASPH",
+          "surface": "CONC",
           "lowLda": 8000,
           "highLda": 8000
         }
@@ -107379,8 +107632,8 @@
       "name": "DODGE COUNTY",
       "city": "JUNEAU",
       "state": "WI",
-      "lat": 43.42647222,
-      "lon": -88.70386111,
+      "lat": 43.42648527,
+      "lon": -88.70383472,
       "runways": [
         {
           "id": "02/20",
@@ -107398,11 +107651,11 @@
           "low": "08",
           "high": "26",
           "trueHdg": 80,
-          "length": 5070,
+          "length": 5060,
           "width": 100,
           "surface": "ASPH",
-          "lowLda": 5070,
-          "highLda": 5070
+          "lowLda": 5060,
+          "highLda": 5060
         }
       ]
     },
@@ -107676,19 +107929,19 @@
       "name": "GARNER FLD",
       "city": "UVALDE",
       "state": "TX",
-      "lat": 29.21133333,
-      "lon": -99.74358333,
+      "lat": 29.21133527,
+      "lon": -99.743585,
       "runways": [
         {
           "id": "15/33",
           "low": "15",
           "high": "33",
           "trueHdg": 155,
-          "length": 5256,
+          "length": 5253,
           "width": 100,
           "surface": "ASPH",
-          "lowLda": 5256,
-          "highLda": 5256
+          "lowLda": 5253,
+          "highLda": 5253
         }
       ]
     },
@@ -110755,7 +111008,7 @@
           "trueHdg": 45,
           "length": 5000,
           "width": 100,
-          "surface": "ASPH",
+          "surface": "ASPH-CONC",
           "lowLda": 5000,
           "highLda": 5000
         },
@@ -113308,8 +113561,8 @@
       "name": "BETHEL",
       "city": "BETHEL",
       "state": "AK",
-      "lat": 60.77855555,
-      "lon": -161.83716666,
+      "lat": 60.77855777,
+      "lon": -161.83717666,
       "runways": [
         {
           "id": "01L/19R",
@@ -113338,11 +113591,11 @@
           "low": "12",
           "high": "30",
           "trueHdg": 128,
-          "length": 1858,
+          "length": 1850,
           "width": 75,
           "surface": "GRVL",
-          "lowLda": 1858,
-          "highLda": 1858
+          "lowLda": 1850,
+          "highLda": 1850
         }
       ]
     },

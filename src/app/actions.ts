@@ -10,6 +10,9 @@ import distance from '@turf/distance';
 import { point } from '@turf/helpers';
 import KDBush from 'kdbush';
 import * as geokdbush from 'geokdbush';
+import { buildReportedWindHistory } from '@/lib/reported-wind-history';
+import { buildNwsWindHistory } from '@/lib/nws-wind-history';
+import { isWindDataStale } from '@/lib/cache';
 import tzlookup from '@photostructure/tz-lookup';
 
 // Synoptic API config
@@ -129,10 +132,17 @@ export async function getWindData(
         : { next: { revalidate: 60, tags: [`wind-${upperIcao}`] } }),
     });
 
-    if (!response.ok) return null;
+    if (!response.ok) {
+      console.warn('Synoptic HTTP status:', response.status);
+      return null;
+    }
 
     const data: SynopticResponse = await response.json();
-    if (data.SUMMARY?.RESPONSE_CODE !== 1 || !data.STATION?.length) return null;
+    if (data.SUMMARY?.RESPONSE_CODE !== 1) {
+      console.warn('Synoptic response code:', data.SUMMARY?.RESPONSE_CODE);
+      return null;
+    }
+    if (!data.STATION?.length) return null;
 
     const station = data.STATION[0];
     const obs = station.OBSERVATIONS;
@@ -181,7 +191,8 @@ export async function getWindData(
       elevationFt: Number.isFinite(elevationFt) ? elevationFt : null,
     };
   } catch (error) {
-    console.error('Synoptic fetch error:', error);
+    // Fetch errors may embed the URL, which contains the token.
+    console.error('Synoptic fetch error:', error instanceof Error ? error.name : 'Unknown error');
     return null;
   }
 }
@@ -611,6 +622,66 @@ export interface AirportFullData {
   metar: MetarData | null;
 }
 
+// The NWS station feed supplies real five-minute ASOS reports at many
+// airports without the Synoptic credential. Not all stations carry this feed.
+async function getNwsWindHistory(airport: Airport, hours: number): Promise<WindData | null> {
+  const windowHours = Number.isFinite(hours) ? Math.min(Math.max(1, Math.ceil(hours)), 24) : 4;
+  const now = Date.now();
+  const params = new URLSearchParams({
+    start: new Date(now - (windowHours * 3600000)).toISOString(),
+    limit: String(Math.min(500, windowHours * 20 + 10)),
+  });
+  try {
+    const response = await fetchWithTimeoutAndRetry(
+      `https://api.weather.gov/stations/${airport.icao}/observations?${params}`,
+      {
+        headers: { 'User-Agent': 'WindPlot/1.0 (https://windplot.flyingclub.org)' },
+        next: { revalidate: 60 },
+      },
+      1,
+    );
+    if (!response.ok) return null;
+    const data = await response.json();
+    if (!Array.isArray(data?.features)) return null;
+    const observations = buildNwsWindHistory(
+      data.features, airport.icao, windowHours, tzlookup(airport.lat, airport.lon) || 'UTC', now,
+    );
+    const result: WindData = { icao: airport.icao, name: airport.name, observations, source: 'nws' };
+    return isWindDataStale(result, now) ? null : result;
+  } catch (error) {
+    console.warn('NWS five-minute wind history fetch failed:', error instanceof Error ? error.name : 'Unknown error');
+    return null;
+  }
+}
+
+// AWC history returns actual reports (including SPECI where available), not
+// a five-minute time series. Keep its source explicit through to the UI.
+async function getMetarWindHistory(airport: Airport, hours: number): Promise<WindData | null> {
+  const hoursWindow = Number.isFinite(hours) ? Math.min(Math.max(1, Math.ceil(hours)), 24) : 4;
+  const params = new URLSearchParams({ ids: airport.icao, format: 'json', hours: String(hoursWindow) });
+  try {
+    const response = await fetchWithTimeoutAndRetry(
+      `https://aviationweather.gov/api/data/metar?${params}`,
+      { headers: { 'User-Agent': 'WindPlot/1.0' }, next: { revalidate: 60 } },
+      1,
+    );
+    if (!response.ok || response.status === 204) return null;
+    const reports = await response.json() as AviationWeatherMetar[];
+    if (!Array.isArray(reports)) return null;
+    const observations = buildReportedWindHistory(
+      reports.filter((report) => (report.icaoId ?? report.stationId) === airport.icao),
+      hoursWindow,
+      tzlookup(airport.lat, airport.lon) || 'UTC',
+    );
+    return observations.length
+      ? { icao: airport.icao, name: airport.name, observations, source: 'metar' }
+      : null;
+  } catch (error) {
+    console.error('METAR wind history fetch error:', error);
+    return null;
+  }
+}
+
 // Fetch all data for an airport in parallel (wind + METAR)
 export async function getAirportFullData(
   icao: string,
@@ -624,12 +695,18 @@ export async function getAirportFullData(
     getMetar(upperIcao),
   ]);
 
-  return {
-    icao: upperIcao,
-    airport,
-    windData,
-    metar,
-  };
+  const hasWind = windData?.observations.some((point) => point.wspd !== null);
+  let history = hasWind ? windData : null;
+  if (airport && (!history || isWindDataStale(history))) {
+    const nwsHistory = await getNwsWindHistory(airport, hours);
+    if (nwsHistory) {
+      history = nwsHistory;
+    } else {
+      const metarHistory = await getMetarWindHistory(airport, hours);
+      if (metarHistory && (!history || !isWindDataStale(metarHistory))) history = metarHistory;
+    }
+  }
+  return { icao: upperIcao, airport, windData: history, metar };
 }
 
 // Prefetch data for favorite airports (returns map of icao -> data)

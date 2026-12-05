@@ -42,6 +42,7 @@ export interface WindData {
   icao: string;
   name: string;
   observations: WindDataPoint[];
+  source?: 'nws' | 'metar'; // Absent for the primary Synoptic feed
   elevationFt?: number | null;  // Station elevation from Synoptic metadata
 }
 

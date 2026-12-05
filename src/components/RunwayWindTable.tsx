@@ -117,7 +117,7 @@ export default function RunwayWindTable({
   metar,
   now,
 }: RunwayWindTableProps) {
-  const [source, setSource] = useState<'5min' | 'metar'>('5min');
+  const [preferredSource, setSource] = useState<'5min' | 'metar'>('5min');
 
   // Get wind data from 5-min observations
   const synopticWind = useMemo(() => {
@@ -132,6 +132,8 @@ export default function RunwayWindTable({
       time: recentObs.time,
     };
   }, [observations]);
+
+  const source = !synopticWind && metar ? 'metar' : preferredSource;
 
   // Check if METAR is stale (>70 minutes old)
   const { isMetarStale, metarStaleMinutes } = useMemo(() => {
@@ -188,6 +190,7 @@ export default function RunwayWindTable({
         <div className="flex gap-1 text-xs">
           <button
             onClick={() => setSource('5min')}
+            disabled={!synopticWind}
             className={`px-2 py-1 rounded transition-colors ${
               source === '5min'
                 ? 'bg-[#1d9bf0] text-white'
@@ -198,6 +201,7 @@ export default function RunwayWindTable({
           </button>
           <button
             onClick={() => setSource('metar')}
+            disabled={!metar}
             className={`px-2 py-1 rounded transition-colors ${
               source === 'metar'
                 ? 'bg-[#1d9bf0] text-white'

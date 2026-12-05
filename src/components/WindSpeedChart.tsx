@@ -1,10 +1,8 @@
 'use client';
 
-import { useMemo } from 'react';
 import { Line } from 'react-chartjs-2';
 import {
   Chart as ChartJS,
-  CategoryScale,
   LinearScale,
   PointElement,
   LineElement,
@@ -13,13 +11,11 @@ import {
   Filler,
   ChartOptions,
   Plugin,
-  ScriptableLineSegmentContext,
 } from 'chart.js';
 import { WindDataPoint } from '@/lib/types';
 import { useHorizontalSwipeLock } from '@/lib/useHorizontalSwipeLock';
 
 ChartJS.register(
-  CategoryScale,
   LinearScale,
   PointElement,
   LineElement,
@@ -27,52 +23,6 @@ ChartJS.register(
   Tooltip,
   Filler
 );
-
-// Interpolate gaps in wind data and return both the filled data and a mask of interpolated indices
-function interpolateWindGaps(data: (number | null)[]): {
-  interpolated: (number | null)[];
-  isInterpolated: boolean[];
-} {
-  const interpolated = [...data];
-  const isInterpolated = new Array(data.length).fill(false);
-
-  // Find all gaps and interpolate them
-  let i = 0;
-  while (i < data.length) {
-    if (data[i] === null) {
-      // Find the start of the gap (last non-null before)
-      let gapStart = i - 1;
-      while (gapStart >= 0 && data[gapStart] === null) {
-        gapStart--;
-      }
-
-      // Find the end of the gap (first non-null after)
-      let gapEnd = i;
-      while (gapEnd < data.length && data[gapEnd] === null) {
-        gapEnd++;
-      }
-
-      // If we have both endpoints, interpolate
-      if (gapStart >= 0 && gapEnd < data.length) {
-        const startVal = data[gapStart]!;
-        const endVal = data[gapEnd]!;
-        const gapLength = gapEnd - gapStart;
-
-        for (let j = gapStart + 1; j < gapEnd; j++) {
-          const t = (j - gapStart) / gapLength;
-          interpolated[j] = startVal + t * (endVal - startVal);
-          isInterpolated[j] = true;
-        }
-      }
-
-      i = gapEnd;
-    } else {
-      i++;
-    }
-  }
-
-  return { interpolated, isInterpolated };
-}
 
 // Custom plugin for vertical crosshair line
 const crosshairPlugin: Plugin<'line'> = {
@@ -101,6 +51,7 @@ const crosshairPlugin: Plugin<'line'> = {
 
 interface WindSpeedChartProps {
   observations: WindDataPoint[];
+  source?: 'nws' | 'metar';
 }
 
 // Format direction as cardinal
@@ -110,61 +61,39 @@ const formatDirection = (deg: number | null): string => {
   return dirs[Math.round(deg / 22.5) % 16];
 };
 
-export default function WindSpeedChart({ observations }: WindSpeedChartProps) {
+export default function WindSpeedChart({ observations, source }: WindSpeedChartProps) {
   const chartContainerRef = useHorizontalSwipeLock<HTMLDivElement>();
-  const labels = observations.map((d) => d.time);
-  const windSpeeds = observations.map((d) => d.wspd);
-  const gustSpeeds = observations.map((d) => d.wgst);
-  const windDirs = observations.map((d) => d.wdir);
-
-  // Interpolate gaps in wind data
-  const { interpolated: interpolatedWindSpeeds, isInterpolated } = useMemo(
-    () => interpolateWindGaps(windSpeeds),
-    [windSpeeds]
-  );
-
-  // Segment styling function - checks if either endpoint of a segment is interpolated
-  const getSegmentStyle = (ctx: ScriptableLineSegmentContext, normalValue: string, interpolatedValue: string) => {
-    const p0Interpolated = isInterpolated[ctx.p0DataIndex];
-    const p1Interpolated = isInterpolated[ctx.p1DataIndex];
-    return p0Interpolated || p1Interpolated ? interpolatedValue : normalValue;
-  };
+  const reports = observations
+    .filter(({ timestamp }) => Number.isFinite(timestamp))
+    .sort((a, b) => a.timestamp - b.timestamp);
+  const localTimes = new Map(reports.map(({ timestamp, time }) => [timestamp, time]));
+  const timestamps = [...localTimes.keys()];
+  // Break the line across outages rather than drawing an estimated trend;
+  // ordinary METAR stations can report once an hour.
+  const gapSeconds = (source === 'metar' ? 70 : 15) * 60;
 
   const data = {
-    labels,
     datasets: [
       {
         label: 'Wind',
-        data: interpolatedWindSpeeds,
+        data: reports.map(({ timestamp, wspd }) => ({ x: timestamp, y: wspd })),
         borderColor: '#1d9bf0',
-        backgroundColor: 'rgba(29, 155, 240, 0.15)',
-        fill: true,
-        tension: 0.3,
-        pointRadius: 0,
+        backgroundColor: '#1d9bf0',
+        spanGaps: gapSeconds,
+        pointRadius: 2,
         pointHoverRadius: 6,
         pointHoverBackgroundColor: '#1d9bf0',
         pointHoverBorderColor: '#fff',
         pointHoverBorderWidth: 2,
         borderWidth: 2.5,
-        segment: {
-          borderColor: (ctx: ScriptableLineSegmentContext) =>
-            getSegmentStyle(ctx, '#1d9bf0', 'rgba(29, 155, 240, 0.4)'),
-          borderDash: (ctx: ScriptableLineSegmentContext) =>
-            isInterpolated[ctx.p0DataIndex] || isInterpolated[ctx.p1DataIndex] ? [4, 4] : [],
-          backgroundColor: (ctx: ScriptableLineSegmentContext) =>
-            getSegmentStyle(ctx, 'rgba(29, 155, 240, 0.15)', 'rgba(29, 155, 240, 0.05)'),
-        },
       },
       {
         label: 'Gusts',
-        data: gustSpeeds,
-        borderColor: '#f91880',
-        backgroundColor: 'transparent',
-        borderDash: [5, 5],
-        tension: 0.3,
-        pointRadius: gustSpeeds.map((g) => (g ? 5 : 0)),
-        pointBackgroundColor: '#f91880',
-        borderWidth: 2,
+        data: reports.map(({ timestamp, wgst }) => ({ x: timestamp, y: wgst })),
+        backgroundColor: '#f91880',
+        showLine: false,
+        pointRadius: 4,
+        pointHoverRadius: 6,
       },
     ],
   };
@@ -203,27 +132,34 @@ export default function WindSpeedChart({ observations }: WindSpeedChartProps) {
           title: (items) => {
             if (!items.length) return '';
             const idx = items[0].dataIndex;
-            const dir = windDirs[idx];
+            const dir = reports[idx]?.wdir ?? null;
             const dirStr = dir !== null ? `${dir}° (${formatDirection(dir)})` : '—';
-            const lines = [`${items[0].label}`, `Direction: ${dirStr}`];
-            if (isInterpolated[idx]) {
-              lines.push('(Interpolated)');
-            }
-            return lines;
+            return [reports[idx]?.time ?? '', `Direction: ${dirStr}`];
           },
           label: (context) => {
             const value = context.parsed.y;
-            if (value === null) return '';
-            const idx = context.dataIndex;
-            const suffix = context.dataset.label === 'Wind' && isInterpolated[idx] ? ' (est.)' : '';
-            return ` ${context.dataset.label}: ${Math.round(value)} kt${suffix}`;
+            return value === null ? '' : ` ${context.dataset.label}: ${Math.round(value)} kt`;
           },
         },
       },
     },
     scales: {
       x: {
+        type: 'linear',
+        afterBuildTicks: (scale) => {
+          // Label actual reports in airport-local time, but position them by
+          // real elapsed seconds, including across a DST transition.
+          const last = timestamps.length - 1;
+          const intervals = Math.min(7, last);
+          scale.ticks = (intervals > 0
+            ? Array.from({ length: intervals + 1 }, (_, i) =>
+              timestamps[Math.round(i * last / intervals)])
+            : timestamps
+          ).map((value) => ({ value }));
+        },
         ticks: {
+          callback: (value) => localTimes.get(Number(value)) ?? '',
+
           color: '#8899a6',
           font: { size: 10 },
           maxRotation: 0,

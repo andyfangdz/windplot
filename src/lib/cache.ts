@@ -3,33 +3,27 @@ import { WindData } from './types';
 // Stale threshold: 70 minutes in milliseconds
 export const STALE_THRESHOLD_MS = 70 * 60 * 1000;
 
-/**
- * Check if wind data is stale (older than 70 minutes).
- * Returns true if data is null, has no observations, or the latest observation
- * is older than the stale threshold.
- */
+/** Check for a measured wind speed within the last 70 minutes. */
 export function isWindDataStale(
   windData: WindData | null,
   now: number = Date.now()
 ): boolean {
-  if (!windData?.observations?.length) return true;
-  const latestTimestamp = Math.max(
-    ...windData.observations.map((o) => o.timestamp)
-  );
-  return now - latestTimestamp * 1000 > STALE_THRESHOLD_MS;
+  const age = getWindDataAgeMs(windData, now);
+  return age === null || age > STALE_THRESHOLD_MS;
 }
 
-/**
- * Get the age of wind data in milliseconds.
- * Returns null if data is null or has no observations.
- */
+/** Age of the newest measured wind speed, not the newest weather row. */
 export function getWindDataAgeMs(
   windData: WindData | null,
   now: number = Date.now()
 ): number | null {
-  if (!windData?.observations?.length) return null;
-  const latestTimestamp = Math.max(
-    ...windData.observations.map((o) => o.timestamp)
-  );
-  return now - latestTimestamp * 1000;
+  let latest = -Infinity;
+  for (const point of windData?.observations ?? []) {
+    const timestamp = point.timestamp * 1000;
+    if (typeof point.wspd === 'number' && Number.isFinite(point.wspd) && point.wspd >= 0 &&
+        Number.isFinite(timestamp) && timestamp <= now) {
+      latest = Math.max(latest, timestamp);
+    }
+  }
+  return latest === -Infinity ? null : now - latest;
 }

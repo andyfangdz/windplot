@@ -221,3 +221,23 @@ describe('cache staleness scenarios', () => {
     });
   });
 });
+
+describe('measured wind freshness', () => {
+  it('does not treat a recent temperature-only report as fresh wind', () => {
+    const now = 1700000000000;
+    const data = createWindData([(now - 80 * 60_000) / 1000, now / 1000]);
+    data.observations[1].wspd = null;
+    data.observations[1].wgst = null;
+    expect(getWindDataAgeMs(data, now)).toBe(80 * 60_000);
+    expect(isWindDataStale(data, now)).toBe(true);
+  });
+
+  it('counts calm winds and excludes invalid or future reports', () => {
+    const now = 1700000000000;
+    const data = createWindData([(now - 5 * 60_000) / 1000, now / 1000, now / 1000 + 1]);
+    data.observations[0].wspd = 0;
+    data.observations[1].wspd = NaN;
+    expect(getWindDataAgeMs(data, now)).toBe(5 * 60_000);
+    expect(isWindDataStale(data, now)).toBe(false);
+  });
+});

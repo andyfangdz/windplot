@@ -12,7 +12,7 @@ import KDBush from 'kdbush';
 import * as geokdbush from 'geokdbush';
 import { buildReportedWindHistory } from '@/lib/reported-wind-history';
 import { buildNwsWindHistory } from '@/lib/nws-wind-history';
-import { isWindDataStale } from '@/lib/cache';
+import { getWindDataAgeMs, isWindDataStale } from '@/lib/cache';
 import tzlookup from '@photostructure/tz-lookup';
 
 // Synoptic API config
@@ -695,8 +695,7 @@ export async function getAirportFullData(
     getMetar(upperIcao),
   ]);
 
-  const hasWind = windData?.observations.some((point) => point.wspd !== null);
-  let history = hasWind ? windData : null;
+  let history = getWindDataAgeMs(windData) !== null ? windData : null;
   if (airport && (!history || isWindDataStale(history))) {
     const nwsHistory = await getNwsWindHistory(airport, hours);
     if (nwsHistory) {

@@ -556,7 +556,7 @@ export default function WindPlot({
                 {/* Charts: stacked on mobile, side-by-side on desktop */}
                 <div className="lg:grid lg:grid-cols-2 lg:gap-5 lg:items-stretch">
                   <div className="lg:min-w-0 lg:flex lg:flex-col">
-                    <WindSpeedChart observations={data.observations} />
+                    <WindSpeedChart observations={data.observations} source={data.source} />
                   </div>
                   <div className="lg:min-w-0 lg:flex lg:flex-col">
                     <WindDirectionChart observations={data.observations} runways={runways} />

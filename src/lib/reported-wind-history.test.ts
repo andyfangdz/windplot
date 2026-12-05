@@ -36,11 +36,21 @@ describe('NWS five-minute wind history', () => {
       { properties: { ...report, rawMessage: 'KCDW 051525Z AUTO' } },
       { properties: { ...report, timestamp: '2026-12-05T15:28:00Z' } },
       { properties: { ...report, windSpeed: { ...speed, qualityControl: 'X' } } },
+      { properties: { ...report, timestamp: '2026-12-05T15:15:00Z' } },
+      { properties: { ...report, timestamp: '2026-12-05T15:20:00Z' } },
       { properties: report },
     ], 'KCDW', 1, 'America/New_York', now);
 
     expect(history).toEqual([
+      { timestamp: timestamp - 900, time: '10:15', wspd: 10, wgst: 15, wdir: 290 },
+      { timestamp: timestamp - 600, time: '10:20', wspd: 10, wgst: 15, wdir: 290 },
       { timestamp: timestamp - 300, time: '10:25', wspd: 10, wgst: 15, wdir: 290 },
     ]);
+  });
+  it('does not relabel grid-aligned routine reports with no raw METAR string', () => {
+    const rows = ['14:45', '15:05', '15:25'].map((time) => ({
+      properties: { ...report, timestamp: `2026-12-05T${time}:00Z` },
+    }));
+    expect(buildNwsWindHistory(rows, 'KCDW', 2, 'America/New_York', now)).toEqual([]);
   });
 });

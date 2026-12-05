@@ -1,3 +1,4 @@
+import { STALE_THRESHOLD_MS } from './cache';
 import { buildReportedWindHistory } from './reported-wind-history';
 
 interface NwsQuantity {
@@ -50,5 +51,16 @@ export function buildNwsWindHistory(
       wdir: quantity(entry.windDirection, 'wmoUnit:degree_(angle)'),
     }];
   });
-  return buildReportedWindHistory(reports, hours, timeZone, nowMs);
+  const observations = buildReportedWindHistory(reports, hours, timeZone, nowMs);
+  // NWS sometimes stores a routine METAR without rawMessage. Grid alignment
+  // alone is not enough (e.g. an AWOS can report every 20 minutes at :15/:35/:55).
+  // Require multiple actual five-minute spacings, at least one recent.
+  const fiveMinuteEnds = observations.filter((point, i) =>
+    i > 0 && point.timestamp - observations[i - 1].timestamp === 300,
+  );
+  const newestFiveMinuteEnd = fiveMinuteEnds.at(-1);
+  return fiveMinuteEnds.length >= 2 && newestFiveMinuteEnd &&
+    nowMs - newestFiveMinuteEnd.timestamp * 1000 <= STALE_THRESHOLD_MS
+    ? observations
+    : [];
 }

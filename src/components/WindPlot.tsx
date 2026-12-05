@@ -507,10 +507,10 @@ export default function WindPlot({
               </div>
             )}
 
-            {error && !data && (
+            {!loading && !data && (
               <>
                 <div className="bg-red-500/10 border border-red-500/30 rounded-lg p-4 text-center">
-                  <p className="text-red-400 text-sm">{error}</p>
+                  <p className="text-red-400 text-sm">{error ?? 'No wind history available for this period.'}</p>
                   <button
                     onClick={handleRefresh}
                     className="mt-3 px-4 py-1.5 bg-red-500/20 hover:bg-red-500/30 border border-red-500/30 rounded-lg text-red-400 text-sm font-medium"
@@ -520,6 +520,8 @@ export default function WindPlot({
                 </div>
                 {/* Synoptic failed, so there are no 5-minute records to read;
                     METAR is fetched independently and is usually still there */}
+                <RunwayWindTable observations={[]} runways={runways}
+                  metar={metarIcao === icao ? metar : null} now={now} />
                 <CurrentConditions
                   observations={[]}
                   metar={metarIcao === icao ? metar : null}
@@ -532,6 +534,16 @@ export default function WindPlot({
 
             {data && data.observations.length > 0 && (
               <>
+                {data.source === 'metar' && (
+                  <p className="text-amber-400 text-sm text-center mb-4">
+                    Five-minute wind data unavailable. Charts show METAR reports only.
+                  </p>
+                )}
+                {data.source === 'nws' && (
+                  <p className="text-[var(--text-secondary)] text-sm text-center mb-4">
+                    Showing five-minute wind reports from the National Weather Service.
+                  </p>
+                )}
                 {/* Stale data warning */}
                 {isSynopticStale && !loading && (
                   <div className="bg-amber-500/10 border border-amber-500/25 rounded-lg p-3 mb-4 text-center">
@@ -552,19 +564,19 @@ export default function WindPlot({
                 </div>
                 {runways.length > 0 && (
                   <RunwayWindTable
-                    observations={data.observations}
+                    observations={data.source === 'metar' ? [] : data.observations}
                     runways={runways}
                     metar={metarIcao === icao ? metar : null}
                     now={now}
                   />
                 )}
                 <CurrentConditions
-                  observations={data?.observations ?? []}
+                  observations={data.source ? [] : data.observations}
                   metar={metarIcao === icao ? metar : null}
                   elevationFt={elevationFt}
                   now={now}
                 />
-                <ConditionsHistory observations={data.observations} />
+                {!data.source && <ConditionsHistory observations={data.observations} />}
                 <NearbyAirports icao={icao} onSelect={handleAirportChange} />
               </>
             )}
@@ -585,7 +597,11 @@ export default function WindPlot({
             )}
 
             <footer className="text-center mt-8 pt-6 border-t border-[var(--border-color)]">
-              <p className="text-xs text-[var(--text-tertiary)]">Data from Synoptic Data API (5-min resolution)</p>
+              <p className="text-xs text-[var(--text-tertiary)]">{data?.source === 'metar' || !data
+                ? 'METARs from NOAA Aviation Weather Center'
+                : data.source === 'nws'
+                  ? 'Five-minute wind reports from the National Weather Service'
+                  : 'Data from Synoptic Data API (5-min resolution)'}</p>
               <button
                 onClick={handleRefresh}
                 disabled={loading}

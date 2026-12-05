@@ -281,7 +281,7 @@ GET https://aviationweather.gov/api/data/metar?ids={icao}&format=json
 GET https://aviationweather.gov/api/data/metar?ids={icao1},{icao2},{icao3}&format=json
 ```
 
-Returns latest METAR with current conditions. Single-station fetch (`getMetar`) is used for "live" wind display when Synoptic is stale. Batch fetch (`getMetarBatch`) supports comma-separated IDs and is used by NearbyAirports to show wind and flight category for multiple airports in one request. Both share the `toMetarData` normalizer in `actions.ts`.
+Returns latest METAR with current conditions. If Synoptic supplies no current wind history, the server checks the NWS station API for recent five-minute ASOS wind reports. If that station has no fresh five-minute reports, it tries reported METAR winds from AWC (up to 24 hours). Both fallbacks use airport-local labels and preserve the distinction between high-frequency winds and routine METARs; current sky conditions still come from METAR. Single-station fetch (`getMetar`) is used for "live" wind display when Synoptic is stale. Batch fetch (`getMetarBatch`) supports comma-separated IDs and is used by NearbyAirports to show wind and flight category for multiple airports in one request. Both share the `toMetarData` normalizer in `actions.ts`.
 
 Fields consumed beyond wind: `clouds` (array of `{cover, base}` in feet AGL), `cover` (summary code — the API sends `clouds: []` with `cover: "CLR"` for a clear sky), `visib` (statute miles, sometimes `"10+"` or a fraction like `"1 1/2"`), `temp` / `dewp` (°C), `altim` (hPa), `wxString` (present weather groups), `vertVis` (indefinite ceiling, feet), and `elev` (station elevation in meters, used for density altitude).
 
